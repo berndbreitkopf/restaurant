@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Café Melody – Anfragen
  * Description: Kontakt- und Reservierungsanfragen für die Café-Melody-Website.
- * Version: 0.1.0
+ * Version: 0.1.1
  */
 defined('ABSPATH') || exit;
 
@@ -108,3 +108,4 @@ function melody_receive_request(WP_REST_Request $request, $type) {
 }
 
 require_once __DIR__ . '/content.php';
+require_once __DIR__ . '/frontend.php';
