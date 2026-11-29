@@ -44,7 +44,7 @@ export default function DatenschutzPage() {
               </p>
               <h3 className="font-semibold mt-4 mb-2">Verantwortliche Stelle</h3>
               <address className="not-italic text-muted-foreground text-sm leading-relaxed">
-                Café Melody Bistro<br />
+                Zema Abraham · Café Melody Bistro<br />
                 Werftstraße 5-7<br />
                 53117 Bonn<br />
                 Telefon: +49 170 9384822<br />
