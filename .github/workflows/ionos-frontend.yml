@@ -1,0 +1,31 @@
+name: IONOS frontend build
+on:
+  push:
+    branches: [ionos-wordpress-build]
+permissions:
+  contents: read
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - run: pnpm install --frozen-lockfile --filter @workspace/ethiopian-restaurant...
+      - run: pnpm --filter @workspace/ethiopian-restaurant build
+        env:
+          PORT: '8080'
+          BASE_PATH: /
+      - uses: actions/upload-artifact@v4
+        with:
+          name: restaurant-frontend
+          path: artifacts/ethiopian-restaurant/dist/public
+          if-no-files-found: error
+          retention-days: 1
