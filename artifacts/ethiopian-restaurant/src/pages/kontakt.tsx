@@ -5,11 +5,31 @@ import { useState } from "react";
 
 export default function KontaktPage() {
   const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
   const [form, setForm] = useState({ name: "", email: "", phone: "", subject: "", message: "" });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSent(true);
+    setSubmitting(true);
+    setError("");
+    try {
+      const response = await fetch("/wp-json/melody/v1/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      const result = await response.json() as { success?: boolean; message?: string };
+      if (!response.ok || result.success !== true) {
+        setError(result.message ?? "Die Anfrage konnte nicht gesendet werden.");
+        return;
+      }
+      setSent(true);
+    } catch {
+      setError("Verbindungsfehler. Bitte versuchen Sie es erneut.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -104,8 +124,10 @@ export default function KontaktPage() {
                       className="w-full px-4 py-2.5 rounded-xl border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-primary resize-none"
                       placeholder="Ihre Nachricht..." data-testid="textarea-message" />
                   </div>
+                  {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
                   <button
                     type="submit"
+                    disabled={submitting}
                     className="w-full flex items-center justify-center gap-2 py-3 rounded-xl font-semibold text-sm text-white transition-opacity hover:opacity-90"
                     style={{ background: "var(--cafe-brown)" }}
                     data-testid="button-submit-kontakt"

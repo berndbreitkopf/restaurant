@@ -3,8 +3,6 @@ import { Phone, MapPin, Clock, Mail, Bus, Car, Bike, CheckCircle2, AlertCircle }
 import { SiFacebook, SiInstagram } from "react-icons/si";
 import { useState } from "react";
 
-const BASE_URL = import.meta.env.BASE_URL?.replace(/\/$/, "") ?? "";
-
 export default function AnfahrtPage() {
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
@@ -19,7 +17,7 @@ export default function AnfahrtPage() {
     setError("");
     setSubmitting(true);
     try {
-      const res = await fetch(`${BASE_URL}/api/reservations`, {
+      const res = await fetch("/wp-json/melody/v1/reservations", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...form, guests: parseInt(form.guests, 10) }),
@@ -27,8 +25,8 @@ export default function AnfahrtPage() {
       if (res.ok) {
         setSent(true);
       } else {
-        const data = await res.json() as { error?: string };
-        setError(data.error ?? "Fehler beim Senden der Anfrage");
+        const data = await res.json() as { message?: string };
+        setError(data.message ?? "Fehler beim Senden der Anfrage");
       }
     } catch {
       setError("Verbindungsfehler — bitte versuchen Sie es erneut.");

@@ -124,7 +124,7 @@ export function useHealthCheck<
  * @summary Get all menu items
  */
 export const getGetMenuItemsUrl = () => {
-  return `/api/menu`;
+  return `/wp-json/melody/v1/menu`;
 };
 
 export const getMenuItems = async (
@@ -798,7 +798,7 @@ export const useDeleteDailyMenuItem = <
  * @summary Get today's complete daily menu summary
  */
 export const getGetTodaysDailyMenuUrl = () => {
-  return `/api/daily-menu/today`;
+  return `/wp-json/melody/v1/daily-menu/today`;
 };
 
 export const getTodaysDailyMenu = async (
@@ -1193,7 +1193,7 @@ export function useGetSocialPostStats<
  * @summary Get gallery images
  */
 export const getGetGalleryImagesUrl = () => {
-  return `/api/gallery`;
+  return `/wp-json/melody/v1/gallery`;
 };
 
 export const getGalleryImages = async (
@@ -1354,7 +1354,7 @@ export const useCreateGalleryImage = <
  * @summary Get all active events
  */
 export const getGetEventsUrl = () => {
-  return `/api/events`;
+  return `/wp-json/melody/v1/events`;
 };
 
 export const getEvents = async (options?: RequestInit): Promise<Event[]> => {

@@ -23,9 +23,15 @@ jobs:
         env:
           PORT: '8080'
           BASE_PATH: /
+      - name: Verify and package WordPress components
+        run: |
+          find deploy/ionos -name '*.php' -exec php -l {} \;
+          cp -R artifacts/ethiopian-restaurant/dist/public deploy/ionos/cafe-melody-theme/frontend
+          mkdir -p dist
+          (cd deploy/ionos && zip -qr ../../dist/cafe-melody-theme.zip cafe-melody-theme && zip -qr ../../dist/cafe-melody-plugin.zip cafe-melody)
       - uses: actions/upload-artifact@v4
         with:
           name: restaurant-frontend
-          path: artifacts/ethiopian-restaurant/dist/public
+          path: dist/*.zip
           if-no-files-found: error
           retention-days: 1
